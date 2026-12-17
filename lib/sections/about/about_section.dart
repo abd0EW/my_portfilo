@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:portfolio/core/responsive.dart';
 import 'package:portfolio/core/theme.dart';
+import 'package:portfolio/core/widget/constellation_background.dart';
 import 'package:portfolio/data/portfolio_data.dart';
 import 'package:portfolio/sections/about/widget/about_photo_card.dart';
 import 'package:portfolio/sections/about/widget/about_skills_card.dart';
@@ -113,27 +114,29 @@ class AboutSection extends StatelessWidget {
       );
     }
 
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(
-        vertical: mobile ? 68 : 104,
-        horizontal: mobile ? 20 : 40,
-      ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1240),
-          child: Directionality(
-            textDirection: TextDirection.ltr,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SectionTitle(
-                  eyebrow: 'ABOUT',
-                  title: 'About Me',
-                ),
-                SizedBox(height: mobile ? 28 : 44),
-                bodyContent,
-              ],
+    return ConstellationBackground(
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(
+          vertical: mobile ? 68 : 104,
+          horizontal: mobile ? 20 : 40,
+        ),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1240),
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SectionTitle(
+                    eyebrow: 'ABOUT',
+                    title: 'About Me',
+                  ),
+                  SizedBox(height: mobile ? 28 : 44),
+                  bodyContent,
+                ],
+              ),
             ),
           ),
         ),

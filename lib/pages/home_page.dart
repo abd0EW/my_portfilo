@@ -1,20 +1,18 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:portfolio/core/widget/floating_menu_button.dart';
 import 'package:portfolio/pages/widget/floating_top_bar.dart';
-import 'package:portfolio/pages/widget/home_mobile_drawer.dart';
 import 'package:portfolio/pages/widget/splash_doors_overlay.dart';
 import 'package:portfolio/sections/fotter/fotter.dart';
 
 import '../core/responsive.dart';
 import '../core/theme.dart';
-import '../data/portfolio_data.dart';
 import '../sections/about/about_section.dart';
 import '../sections/certification/certificates_section.dart';
 import '../sections/contact_section.dart';
 import '../sections/herosectoin/view/hero_section.dart';
 import '../sections/projects_section.dart';
-
 import '../widgets/nav_bar.dart';
 
 class HomePage extends StatefulWidget {
@@ -28,8 +26,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   static const double _barHeight = 72.0;
 
   final _scroll = ScrollController();
-  final _scaffoldKey = GlobalKey<ScaffoldState>();
-  final _colKey = GlobalKey(); // عمود الأقسام (لحساب أماكن الروابط)
+  final _colKey = GlobalKey();
 
   final _aboutKey = GlobalKey();
   final _projectsKey = GlobalKey();
@@ -71,7 +68,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     _lastTouch = DateTime.now();
   }
 
-  // بتجري ورا قيمة السكرول بنعومة في كل فريم
   void _tick() {
     final s = _scroll.hasClients ? _scroll.offset : 0.0;
     final target = (s / (_h * 0.9)).clamp(0.0, 1.0).toDouble();
@@ -79,7 +75,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     _dp = (target - next).abs() < 0.0005 ? target : next;
   }
 
-  // الأقسام جوه Transform، فبنحسب مكان السكرول يدوي بدل ensureVisible
   void _goTo(GlobalKey key) {
     final box = key.currentContext?.findRenderObject();
     final col = _colKey.currentContext?.findRenderObject();
@@ -114,21 +109,13 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     final isMobile = context.isMobile;
 
     final links = <NavLink>[
-      NavLink('نبذة عني', () => _goTo(_aboutKey)),
-      NavLink('مشاريعي', () => _goTo(_projectsKey)),
-      NavLink('الشهادات', () => _goTo(_certsKey)),
-      NavLink('تواصل معي', () => _goTo(_contactKey)),
+      NavLink('About Me', () => _goTo(_aboutKey)),
+      NavLink('Projects', () => _goTo(_projectsKey)),
+      NavLink('Certificates', () => _goTo(_certsKey)),
+      NavLink('Contact', () => _goTo(_contactKey)),
     ];
-
     return Scaffold(
-      key: _scaffoldKey,
       backgroundColor: AppColors.bg,
-      drawer: isMobile
-          ? HomeMobileDrawer(
-              links: links,
-              onClose: () => _scaffoldKey.currentState?.closeDrawer(),
-            )
-          : null,
       body: Listener(
         behavior: HitTestBehavior.translucent,
         onPointerHover: _onPointer,
@@ -136,12 +123,11 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
         onPointerDown: _onPointer,
         child: Stack(
           children: [
-            // ───────── الطبقة 1: المحتوى (الـ Hero مثبّت ورا الأبواب أول h من السكرول) ─────────
             SingleChildScrollView(
               controller: _scroll,
               child: Column(
                 children: [
-                  SizedBox(height: h), // مسافة السكرول بتاعة فتح الأبواب
+                  SizedBox(height: h),
                   AnimatedBuilder(
                     animation: _scroll,
                     builder: (context, child) {
@@ -193,7 +179,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                 ],
               ),
             ),
-
             SplashDoorsOverlay(
               scrollController: _scroll,
               idleAnimation: _idle,
@@ -202,7 +187,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
               pointer: _pointer,
               lastTouch: _lastTouch,
             ),
-
             FloatingTopBar(
               scrollController: _scroll,
               idleAnimation: _idle,
@@ -212,8 +196,57 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
               isMobile: isMobile,
               links: links,
               onLogoTap: _goTop,
-              onMenuTap: () => _scaffoldKey.currentState?.openDrawer(),
+              onMenuTap: () {},
             ),
+            if (isMobile)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: SafeArea(
+                  top: false,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 20),
+                    child: Center(
+                      child: AnimatedBuilder(
+                        animation: _scroll,
+                        builder: (context, child) {
+                          final s = _scroll.hasClients ? _scroll.offset : 0.0;
+                          final show = s > h * 0.7;
+                          return IgnorePointer(
+                            ignoring: !show,
+                            child: AnimatedOpacity(
+                              opacity: show ? 1 : 0,
+                              duration: const Duration(milliseconds: 300),
+                              child: child,
+                            ),
+                          );
+                        },
+                        child: FloatingMenuButton(
+                          items: [
+                            FloatingMenuItem(
+                              label: 'About Me',
+                              onTap: () => _goTo(_aboutKey),
+                            ),
+                            FloatingMenuItem(
+                              label: 'Projects',
+                              onTap: () => _goTo(_projectsKey),
+                            ),
+                            FloatingMenuItem(
+                              label: 'Certificates',
+                              onTap: () => _goTo(_certsKey),
+                            ),
+                            FloatingMenuItem(
+                              label: 'Contact',
+                              onTap: () => _goTo(_contactKey),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
       ),

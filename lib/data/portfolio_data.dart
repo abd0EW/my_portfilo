@@ -1,16 +1,5 @@
 import 'package:flutter/widgets.dart' show Alignment;
 
-// ===========================================================================
-//  All portfolio content lives in this file.
-//  Update texts and links here without touching the rest of the codebase.
-//
-//  Checklist to review:
-//   1) email -> Replace with your real email address.
-//   2) whatsapp / linkedin / github -> Add your links; leave null to hide.
-//   3) skills -> Adjust skills to match your actual stack.
-//   4) liveUrl / codeUrl per project -> Add URLs if available.
-// ===========================================================================
-
 class Profile {
   const Profile({
     required this.nameAr,
@@ -59,13 +48,8 @@ class Project {
   final String description;
   final List<String> tags;
   final List<String> images;
-
-  /// Visible focal point on the card (helpful for tall screenshots).
   final Alignment cardAlignment;
-
-  /// For extra-tall images: displayed at this width and scrollable inside the viewer.
   final double? galleryImageWidth;
-
   final String? liveUrl;
   final String? codeUrl;
 }
@@ -104,6 +88,7 @@ const profile = Profile(
     'State Management',
     'REST APIs',
     'Firebase',
+    "Supabase",
     'Git & GitHub',
     'UI Implementation',
   ],
@@ -144,13 +129,40 @@ const projects = <Project>[
         'curtains, shutters, doors, and parquet flooring, presenting services '
         'and products with direct contact and WhatsApp catalog links.',
     tags: ['Website', 'Responsive', 'Business Showcase'],
-    images: [
-      'assets/images/khama_identity.jpg',
-      'assets/images/khama_services.jpg',
-      'assets/images/khama_curtains.jpg',
-      'assets/images/khama_shutters.jpg',
-      'assets/images/khama_contact.jpg',
-    ],
+    images: ['assets/images/khama.webp'],
+  ),
+  Project(
+    title: 'ZAD Care',
+    type: 'E-commerce Website',
+    description: 'Online store for skin, hair, body, and dental care products: '
+        'featured banners and category sections, product pages with image '
+        'gallery and quick add to cart, a cart with automatic discounts and a '
+        'free-shipping progress bar, multiple payment options, and a '
+        'light/dark theme switch.',
+    tags: ['E-commerce', 'Responsive', 'Dark Mode'],
+    images: ['assets/images/zadd.webp'],
+  ),
+  Project(
+    title: 'Lantana Perfumes',
+    type: 'E-commerce Website',
+    description:
+        'Online perfume store with a promotional banner, a latest-arrivals '
+        'section, a product listing with filtering and sorting, detailed '
+        'product pages with price discounts and quantity selection, and a '
+        '"Why choose us" section that builds customer trust.',
+    tags: ['E-commerce', 'Responsive', 'Arabic RTL'],
+    images: ['assets/images/lana.webp'],
+  ),
+  Project(
+    title: 'Elegant Home',
+    type: 'E-commerce Website',
+    description:
+        'Home decor store covering candles, trays, incense burners, tableware '
+        'sets, and artificial plants: a category browser, discounted-products '
+        'listing, a shopping cart with coupon codes and reward points, a '
+        'bottom navigation bar for mobile, and a WhatsApp contact button.',
+    tags: ['E-commerce', 'Responsive', 'Arabic RTL'],
+    images: ['assets/images/elel.webp'],
   ),
 ];
 

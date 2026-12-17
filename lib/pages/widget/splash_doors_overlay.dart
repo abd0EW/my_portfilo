@@ -47,7 +47,7 @@ class SplashDoorsOverlay extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text('Abdulrahman', style: first),
-                  Text('RAMZY', style: second),
+                  Text('Ramzy', style: second),
                 ],
               ),
             ),
@@ -63,8 +63,8 @@ class SplashDoorsOverlay extends StatelessWidget {
 
     final outlineFirst = base(-fs * 0.03).copyWith(foreground: outlinePaint);
     final outlineSecond = base(fs * 0.06).copyWith(foreground: outlinePaint);
-    final fillFirst = base(-fs * 0.03).copyWith(color: AppColors.accent);
-    final fillSecond = base(fs * 0.06).copyWith(color: AppColors.accent);
+    final fillFirst = base(-fs * 0.03).copyWith(color: AppColors.accent2);
+    final fillSecond = base(fs * 0.06).copyWith(color: AppColors.accent2);
 
     Widget splashLayer(Offset pos, double radius, double introT) {
       return SizedBox(

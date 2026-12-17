@@ -7,7 +7,7 @@ class Footer extends StatefulWidget {
   const Footer({
     super.key,
     this.name = 'Abdulrahman Ramzy',
-    this.role = 'FLUTTER & WEB DEVELOPER',
+    this.role = 'App & WEB DEVELOPER',
   });
 
   final String name;
