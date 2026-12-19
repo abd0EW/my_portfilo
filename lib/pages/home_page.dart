@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:portfolio/core/widget/floating_menu_button.dart';
-import 'package:portfolio/pages/widget/floating_top_bar.dart';
-import 'package:portfolio/pages/widget/splash_doors_overlay.dart';
-import 'package:portfolio/sections/fotter/fotter.dart';
+import 'package:abdulrahman/core/widget/floating_menu_button.dart';
+import 'package:abdulrahman/pages/widget/floating_top_bar.dart';
+import 'package:abdulrahman/pages/widget/splash_doors_overlay.dart';
+import 'package:abdulrahman/sections/fotter/fotter.dart';
 
 import '../core/responsive.dart';
 import '../core/theme.dart';
@@ -12,7 +12,7 @@ import '../sections/about/about_section.dart';
 import '../sections/certification/certificates_section.dart';
 import '../sections/contact_section.dart';
 import '../sections/herosectoin/view/hero_section.dart';
-import '../sections/projects_section.dart';
+import '../sections/project/projects_section.dart';
 import '../widgets/nav_bar.dart';
 
 class HomePage extends StatefulWidget {

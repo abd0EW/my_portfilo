@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/sections/herosectoin/widget/hero_photo_card.dart';
-import 'package:portfolio/sections/herosectoin/widget/hero_text_block.dart';
+import 'package:abdulrahman/sections/herosectoin/widget/hero_photo_card.dart';
+import 'package:abdulrahman/sections/herosectoin/widget/hero_text_block.dart';
 import '../../../core/responsive.dart';
 
 class HeroSection extends StatelessWidget {
@@ -47,10 +47,10 @@ class HeroSection extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.only(
-        top: isMobile ? 104 : 132,
+        top: isMobile ? 104 : 100,
         bottom: isMobile ? 64 : 92,
-        left: isMobile ? 20 : 40,
-        right: isMobile ? 20 : 40,
+        left: isMobile ? 20 : 20,
+        right: isMobile ? 20 : 20,
       ),
       child: Center(
         child: ConstrainedBox(

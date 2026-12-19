@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:portfolio/core/responsive.dart';
-import 'package:portfolio/core/theme.dart';
+import 'package:abdulrahman/core/responsive.dart';
+import 'package:abdulrahman/core/theme.dart';
 
 class Footer extends StatefulWidget {
   const Footer({

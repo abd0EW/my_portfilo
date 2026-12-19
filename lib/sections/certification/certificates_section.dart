@@ -1,7 +1,8 @@
+import 'package:abdulrahman/pages/widget/hover_card.dart';
 import 'package:flutter/material.dart';
-import 'package:portfolio/core/widget/constellation_background.dart';
-import 'package:portfolio/core/widget/dot_grid_background.dart';
-import 'package:portfolio/core/widget/marble_background.dart';
+import 'package:abdulrahman/core/widget/constellation_background.dart';
+import 'package:abdulrahman/core/widget/dot_grid_background.dart';
+import 'package:abdulrahman/core/widget/marble_background.dart';
 
 import '../../core/responsive.dart';
 import '../../core/theme.dart';

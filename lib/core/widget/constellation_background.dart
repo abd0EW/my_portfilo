@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:portfolio/core/theme.dart';
+import 'package:abdulrahman/core/theme.dart';
 
 class ConstellationBackground extends StatefulWidget {
   const ConstellationBackground({super.key, required this.child});

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/core/theme.dart';
+import 'package:abdulrahman/core/theme.dart';
 
 class AboutStatCard extends StatefulWidget {
   const AboutStatCard({

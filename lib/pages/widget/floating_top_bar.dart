@@ -2,9 +2,9 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:portfolio/core/theme.dart';
-import 'package:portfolio/core/widget/brand_name.dart';
-import 'package:portfolio/widgets/nav_bar.dart';
+import 'package:abdulrahman/core/theme.dart';
+import 'package:abdulrahman/core/widget/brand_name.dart';
+import 'package:abdulrahman/widgets/nav_bar.dart';
 
 class FloatingTopBar extends StatelessWidget {
   const FloatingTopBar({

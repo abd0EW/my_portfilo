@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/core/theme.dart';
-import 'package:portfolio/data/portfolio_data.dart';
-import 'package:portfolio/widgets/common.dart';
+import 'package:abdulrahman/core/theme.dart';
+import 'package:abdulrahman/data/portfolio_data.dart';
+import 'package:abdulrahman/widgets/common.dart';
 
 class AboutSkillsCard extends StatelessWidget {
   const AboutSkillsCard({super.key});

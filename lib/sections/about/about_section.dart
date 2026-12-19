@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:portfolio/core/responsive.dart';
-import 'package:portfolio/core/theme.dart';
-import 'package:portfolio/core/widget/constellation_background.dart';
-import 'package:portfolio/data/portfolio_data.dart';
-import 'package:portfolio/sections/about/widget/about_photo_card.dart';
-import 'package:portfolio/sections/about/widget/about_skills_card.dart';
-import 'package:portfolio/sections/about/widget/about_stat_card.dart';
-import 'package:portfolio/widgets/common.dart';
+import 'package:abdulrahman/core/responsive.dart';
+import 'package:abdulrahman/core/theme.dart';
+import 'package:abdulrahman/core/widget/constellation_background.dart';
+import 'package:abdulrahman/data/portfolio_data.dart';
+import 'package:abdulrahman/sections/about/widget/about_photo_card.dart';
+import 'package:abdulrahman/sections/about/widget/about_skills_card.dart';
+import 'package:abdulrahman/sections/about/widget/about_stat_card.dart';
+import 'package:abdulrahman/widgets/common.dart';
 
 class AboutSection extends StatelessWidget {
   const AboutSection({

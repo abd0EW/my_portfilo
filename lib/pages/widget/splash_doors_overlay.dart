@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:portfolio/core/theme.dart';
+import 'package:abdulrahman/core/theme.dart';
 
 class SplashDoorsOverlay extends StatelessWidget {
   const SplashDoorsOverlay({
