@@ -38,12 +38,6 @@ class HeroSection extends StatelessWidget {
       isMobile: isMobile,
     );
 
-    final photoWidget = HeroPhotoCard(
-      photoPath: _resolvedPhoto,
-      isAsset: isAsset,
-      isMobile: isMobile,
-    );
-
     return Container(
       width: double.infinity,
       padding: EdgeInsets.only(
@@ -63,7 +57,7 @@ class HeroSection extends StatelessWidget {
                     children: [
                       textBlock,
                       const SizedBox(height: 32),
-                      photoWidget,
+                      //  photoWidget,
                     ],
                   )
                 : Row(
@@ -71,7 +65,7 @@ class HeroSection extends StatelessWidget {
                     children: [
                       Expanded(flex: 7, child: textBlock),
                       const SizedBox(width: 44),
-                      Expanded(flex: 5, child: photoWidget),
+                      //     Expanded(flex: 5, child: photoWidget),
                     ],
                   ),
           ),

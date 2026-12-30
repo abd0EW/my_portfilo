@@ -65,17 +65,10 @@ class AboutSection extends StatelessWidget {
 
     final Widget bodyContent;
     if (hasPhoto) {
-      final photoCard = AboutPhotoCard(
-        path: photoPath!.trim(),
-        isAsset: isAsset,
-        isMobile: mobile,
-      );
-
       if (mobile) {
         bodyContent = Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            photoCard,
             const SizedBox(height: 28),
             aboutColumn,
             const SizedBox(height: 28),
@@ -86,7 +79,6 @@ class AboutSection extends StatelessWidget {
         bodyContent = Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(width: 270, child: photoCard),
             const SizedBox(width: 40),
             Expanded(flex: 5, child: aboutColumn),
             const SizedBox(width: 36),
